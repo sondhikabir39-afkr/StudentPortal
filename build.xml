@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project name="StudentPortal" default="war" basedir=".">
+    <property name="app.name" value="StudentPortal"/>
+    <property name="build.dir" value="build"/>
+    <property name="web.dir" value="web"/>
+
+    <target name="clean">
+        <delete dir="${build.dir}"/>
+    </target>
+
+    <target name="war">
+        <mkdir dir="${build.dir}"/>
+        <war destfile="${build.dir}/${app.name}.war" webxml="${web.dir}/WEB-INF/web.xml">
+            <fileset dir="${web.dir}" excludes="WEB-INF/web.xml"/>
+        </war>
+    </target>
+</project>
