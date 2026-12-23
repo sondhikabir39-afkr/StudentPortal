@@ -32,5 +32,10 @@ pipeline {
                 sh 'ls -lh target/*.war'
             }
         }
+        stage('Archive Artifact') {
+    steps {
+        archiveArtifacts artifacts: 'target/*.war', fingerprint: true
+    }
+}
     }
 }
